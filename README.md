@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sprint Retrospective
 
-## Getting Started
+A Next.js workspace for sprint retrospectives, action tracking, PRDs and root-cause analysis.
 
-First, run the development server:
+## Getting started
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Use Node.js 20 or later and npm. Install dependencies with `npm install`. Configure `MONGODBURI` in `.env.local` for the database-backed workspace, then run `npm run dev` and open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Retro action planner
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open the sprint retrospective board and select **Open retro action planner**. Paste one note per line, create drafts, edit the actions and owners, and mark completed items. Export the plan as Markdown. Duplicate notes are removed case-insensitively. The planner runs locally in the browser; it does not use AI or persist drafts to the board. Export before leaving the page.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+- `npm test` runs the planner unit tests.
+- `npm run lint` runs ESLint.
+- `npm run build` builds the application.
 
-To learn more about Next.js, take a look at the following resources:
+## Development notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repository includes a local logger package at `logger/`. Some application features require MongoDB and additional configuration. Do not commit environment files or generated logs.
