@@ -36,7 +36,8 @@ export default function Home() {
     try {
       const response = await fetch("/api/routess");
       const result = await response.json();
-      setData(result.data || []);
+      if (!response.ok) throw new Error("Failed to load board");
+      setData(Array.isArray(result.data) ? result.data : []);
     } catch (error) {
       console.error("Fetch error:", error);
     }
@@ -55,7 +56,8 @@ export default function Home() {
         body: JSON.stringify({ description, type: type.toLowerCase() }),
       });
       const result = await response.json();
-      setData((prev) => [...prev, result.newItem]);
+      if (!response.ok || !result.item) throw new Error("Failed to create item");
+      setData((prev) => [...prev, result.item]);
       setAddPopup({ show: false, description: "", type: "" });
 
       fetchData();
@@ -66,7 +68,8 @@ export default function Home() {
 
   const deleteItem = async (id) => {
     try {
-      await fetch(`/api/routess/${id}`, { method: "DELETE" });
+      const response = await fetch(`/api/routess/${id}`, { method: "DELETE" });
+      if (!response.ok) throw new Error("Failed to delete item");
       setData((prev) => prev.filter((item) => item._id !== id));
     } catch (error) {
       console.error("Delete error:", error);
