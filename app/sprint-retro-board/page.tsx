@@ -1,5 +1,6 @@
 "use client";
 import Header from "@/components/header";
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -227,6 +228,7 @@ export default function Home() {
       )}
 
       <Header />
+      <div className="px-4 py-2"><Link className="underline" href="/retro-planner">Open retro action planner</Link></div>
 
       <div className="flex gap-4 p-4 min-w-[1200px] max-w-full overflow-x-auto">
         {/* What went well */}
